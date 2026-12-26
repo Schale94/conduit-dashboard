@@ -1,0 +1,5 @@
+{
+  "assets": [
+    { "path": "/index.js", "name": "index.js", "type": "text/javascript; charset=utf-8", "modes": ["app"] }
+  ]
+}

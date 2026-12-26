@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Conduit Dashboard config",
+  "description": "The dashboard's own config. Values only; the token itself is never here, only the name of the environment variable that holds it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "port", "conduitUrl", "tokenEnv"],
+  "properties": {
+    "version": { "const": 1 },
+    "port": {
+      "description": "Port the dashboard listens on, on 127.0.0.1.",
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 65535
+    },
+    "conduitUrl": {
+      "description": "Conduit's MCP endpoint, loopback only: http://127.0.0.1:<port>/mcp.",
+      "type": "string",
+      "pattern": "^http://127\\.0\\.0\\.1:[1-9][0-9]{0,4}/mcp$"
+    },
+    "tokenEnv": {
+      "description": "Name of the environment variable that holds the dashboard client's token.",
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+    },
+    "pageTokenEnv": {
+      "description": "Optional. Name of the environment variable that holds the page token (32 to 256 characters). Every non-GET request on 127.0.0.1 and localhost needs that token. Must differ from tokenEnv.",
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{0,63}$",
+      "default": "CONDUIT_DASHBOARD_PAGE_TOKEN"
+    },
+    "remote": {
+      "description": "Optional. One extra Host for phone access through `tailscale serve` inside a private tailnet (never Funnel). Non-GET requests on it need the token held in the environment variable `tokenEnv`. The dashboard still binds 127.0.0.1 only.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host", "tokenEnv"],
+      "properties": {
+        "host": {
+          "description": "The Host header as the browser sends it: <label>.<label>[.<label>...].ts.net with an optional :<port> (1024 to 65535). Lower-case letters, digits and - in labels; at least two labels before ts.net; no wildcard, user or path.",
+          "type": "string",
+          "maxLength": 260,
+          "pattern": "^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.){2,}ts\\.net(:(102[4-9]|10[3-9][0-9]|1[1-9][0-9]{2}|[2-9][0-9]{3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?$"
+        },
+        "tokenEnv": {
+          "description": "Name of the environment variable that holds the remote token (at least 32 characters). Must differ from the top-level tokenEnv.",
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+        }
+      }
+    }
+  }
+}

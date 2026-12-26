@@ -1,0 +1,24 @@
+name: Proposal
+description: A change you want, before any code.
+labels: ["proposal"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What you cannot do today
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Smallest change that solves it
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: I will not open a pull request before this issue has the label `accepted`.
+          required: true

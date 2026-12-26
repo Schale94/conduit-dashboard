@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+coverage/
+*.log
+.env
+.env.*
+.claude/settings.local.json
+test-results/
+playwright-report/

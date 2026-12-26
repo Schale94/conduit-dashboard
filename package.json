@@ -1,0 +1,50 @@
+{
+  "name": "conduit-dashboard",
+  "version": "0.3.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Local web dashboard for AI Cortex Conduit (an MCP client)",
+  "type": "module",
+  "types": "./dist/lib.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/lib.d.ts",
+      "default": "./dist/lib.js"
+    },
+    "./client-types": {
+      "types": "./dist/client/pluginTypes.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "!dist/test/",
+    "!dist/test-probe/",
+    "!dist/build/",
+    "!dist/preview/",
+    "!dist/spike.*",
+    "config/dashboard.config.schema.json",
+    "docs/PLUGINS.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs dist && tsc -p tsconfig.json && tsc -p tsconfig.client.json && node dist/build/assets.js",
+    "build:probe": "node scripts/clean.mjs dist/test-probe && tsc -p tsconfig.probe.json && node dist/test/probe/buildAssets.js",
+    "start": "node dist/index.js",
+    "components": "node dist/index.js --components",
+    "pretest": "npm run build:probe",
+    "test": "node --test \"dist/test/*.test.js\"",
+    "test:contract": "node --test --test-timeout=60000 \"dist/test/contract/*.test.js\"",
+    "test:e2e": "npm run build && playwright test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "20.19.43",
+    "typescript": "7.0.2"
+  }
+}

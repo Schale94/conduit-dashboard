@@ -1,0 +1,2 @@
+/* The probe plugin's one class: a dashed accent frame, so "the probe CSS is applied" is plain to see. */
+.probe-answer { margin: .9rem 0 0; padding: .8rem 1rem; border: 2px dashed var(--accent); border-radius: 10px; font-family: var(--mono); font-size: .85rem; white-space: pre-wrap; }

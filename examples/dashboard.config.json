@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "port": 4791,
+  "conduitUrl": "http://127.0.0.1:47615/mcp",
+  "tokenEnv": "CONDUIT_TOKEN_DASHBOARD"
+}
