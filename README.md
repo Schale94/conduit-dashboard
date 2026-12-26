@@ -2,6 +2,12 @@
 
 The local web page for [AI Cortex Conduit](https://github.com/Schale94/ai-cortex-conduit), a server that gives the AI coding tools on your computer one shared memory of structured records. The dashboard shows those records, lets you add, edit and close them, shows the latest calls the AI tools made today, and runs the views of addons.
 
+**Want an assistant that is ready to use?** Take [Conduit Assistant](https://github.com/Schale94/conduit-assistant) instead. It already includes this dashboard and the core, so you download only that repository. Take this repository if you run [AI Cortex Conduit](https://github.com/Schale94/ai-cortex-conduit) with your own record types, or want to build your own screens on the dashboard.
+
+![The home page of the dashboard in Conduit Assistant: the state of the server, today's calls of the AI tools, and the number of records of each kind.](docs/images/assistant-dashboard.png)
+
+*The dashboard as Conduit Assistant shows it, with made-up data. The screens Sessions and Hours, the menu entries and the Recurring card come from the assistant; this repository alone does not have them.*
+
 **For you if** you run Conduit. Without it the dashboard has nothing to show, except a [preview](#preview-without-conduit) with synthetic data.
 
 **What it does not promise**
