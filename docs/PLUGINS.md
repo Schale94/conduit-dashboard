@@ -1,6 +1,6 @@
 # Plugins
 
-How the dashboard shell takes a plugin, as built in version 0.3.0 (shell API `0.1.0`).
+How the dashboard shell takes a plugin, as built in version 0.3.1 (shell API `0.1.0`).
 
 For the author of a plugin or of a private entry point. The shell's own structure is in `docs/ARCHITECTURE.md` of the repository (not shipped in the package).
 

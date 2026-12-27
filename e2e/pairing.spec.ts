@@ -19,7 +19,7 @@ test.describe("a browser that is not paired", () => {
   test("the page says that it is not paired and what to do", async ({ page }) => {
     await page.goto("/");
     await expect(notPaired(page)).toBeVisible();
-    await expect(page.getByText('Open the pairing link of this dashboard (conduit-dashboard, docs/SETUP.md, "Pair a browser").')).toBeVisible();
+    await expect(page.getByText('Open the pairing link of this dashboard. If you set it up with conduit-assistant, its command "pair" opens it. Otherwise see conduit-dashboard, docs/SETUP.md, "Pair a browser".')).toBeVisible();
   });
 
   test("a pairing link draws Home, leaves the address without the token and lasts over a reload", async ({ page }) => {

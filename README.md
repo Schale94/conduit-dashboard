@@ -31,7 +31,7 @@ In Conduit's config add a client with `"role": "dashboard"` and a top-level `"da
 
 ## Status
 
-Version 0.3.0, the first public release, licensed under Apache-2.0 ([LICENSE](LICENSE)). The shell API version for plugins is `0.1.0`. See the [changelog](CHANGELOG.md) and [security notes](SECURITY.md).
+Version 0.3.1 (0.3.0 was the first public release), licensed under Apache-2.0 ([LICENSE](LICENSE)). The shell API version for plugins is `0.1.0`. See the [changelog](CHANGELOG.md) and [security notes](SECURITY.md).
 
 Copyright 2026 Dominik Šadek
 

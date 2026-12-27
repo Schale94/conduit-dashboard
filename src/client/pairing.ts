@@ -138,8 +138,8 @@ export function unpairedText(env: Pick<PairingEnv, "hostname" | "storage">, port
   if (env.hostname === "localhost" || env.hostname === "[::1]") return `Open the dashboard at http://127.0.0.1:${port}/ instead.`;
   if (env.storage === null) return "This browser blocks the storage of this page, so it cannot be paired.";
   // The remote Host has its own token and link; the block of "Pair a browser" would put the page token into a link for 127.0.0.1.
-  const section = env.hostname === "127.0.0.1" ? "Pair a browser" : "Phone access (remote Host)";
-  return `Open the pairing link of this dashboard (conduit-dashboard, docs/SETUP.md, "${section}").`;
+  if (env.hostname !== "127.0.0.1") return 'Open the pairing link of this dashboard (conduit-dashboard, docs/SETUP.md, "Phone access (remote Host)").';
+  return 'Open the pairing link of this dashboard. If you set it up with conduit-assistant, its command "pair" opens it. Otherwise see conduit-dashboard, docs/SETUP.md, "Pair a browser".';
 }
 
 let unpaired = false;

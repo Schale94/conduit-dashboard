@@ -19,7 +19,7 @@ export { SHELL_API_VERSION } from "./client/shellApi.js";
 export type { DashboardClientPlugin, Meta, Registration, ShellApi, ViewContext } from "./client/pluginTypes.js";
 
 /** The shell's own version, as `package.json` has it (a test keeps them equal); a plugin package can pin against it. */
-export const DASHBOARD_VERSION = "0.3.0";
+export const DASHBOARD_VERSION = "0.3.1";
 
 /** The MCP client info the dashboard announces to Conduit. */
 const CLIENT_INFO = { name: "conduit-dashboard", version: "0.0.0" };

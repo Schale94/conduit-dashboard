@@ -89,7 +89,7 @@ test("pairing: the token is kept and sent on 127.0.0.1 and on the remote Host, n
 test("pairing: the page says what to do on each address", () => {
   for (const hostname of ["localhost", "[::1]"]) assert.equal(unpairedText(fakeEnv({ hostname }).env, "4791"), "Open the dashboard at http://127.0.0.1:4791/ instead.");
   assert.equal(unpairedText(fakeEnv({ hostname: "127.0.0.1", storage: null }).env, "4791"), "This browser blocks the storage of this page, so it cannot be paired.");
-  assert.equal(unpairedText(fakeEnv({ hostname: "127.0.0.1" }).env, "4791"), 'Open the pairing link of this dashboard (conduit-dashboard, docs/SETUP.md, "Pair a browser").');
+  assert.equal(unpairedText(fakeEnv({ hostname: "127.0.0.1" }).env, "4791"), 'Open the pairing link of this dashboard. If you set it up with conduit-assistant, its command "pair" opens it. Otherwise see conduit-dashboard, docs/SETUP.md, "Pair a browser".');
   assert.equal(unpairedText(fakeEnv({ hostname: "dash.tail1234.ts.net" }).env, ""), 'Open the pairing link of this dashboard (conduit-dashboard, docs/SETUP.md, "Phone access (remote Host)").');
 });
 

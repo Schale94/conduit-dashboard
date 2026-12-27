@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 (2026-12-27)
+
+- The page of a browser that is not paired, at `127.0.0.1`, also names the command `pair` of conduit-assistant, which opens the pairing link. The text on the remote Host is unchanged.
+
 ## 0.3.0 (2026-12-26)
 
 First public version.

@@ -126,7 +126,7 @@ Steps, in order:
 Output: one `PASS` or `FAIL` line per check, the list of the tarball's files, then
 
 ```text
-SHA256 <hash>  release/conduit-dashboard-0.3.0.tgz
+SHA256 <hash>  release/conduit-dashboard-0.3.1.tgz
 pack-check: PASS
 ```
 
